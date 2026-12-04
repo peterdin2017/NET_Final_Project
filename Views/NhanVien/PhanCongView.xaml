@@ -1,0 +1,265 @@
+﻿<UserControl x:Class="NET_Final_Project.Views.NhanVien.PhanCongView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:NET_Final_Project.Helpers"
+             mc:Ignorable="d"
+             d:DesignHeight="600" d:DesignWidth="1000">
+
+    <UserControl.Resources>
+        <local:CaToColorConverter x:Key="CaToColorConverter"/>
+    </UserControl.Resources>
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Tiêu đề -->
+            <RowDefinition Height="Auto"/>
+            <!-- Form phân công -->
+            <RowDefinition Height="*"/>
+            <!-- Lịch tuần -->
+        </Grid.RowDefinitions>
+
+        <!-- Tiêu đề -->
+        <TextBlock Grid.Row="0"
+                   Text="Phân công ca làm việc"
+                   FontSize="20" FontWeight="Bold"
+                   Foreground="#2C3E50"
+                   Margin="0,0,0,16"/>
+
+        <!-- Form phân công -->
+        <Border Grid.Row="1"
+                Background="#F5F6FA"
+                CornerRadius="8"
+                Padding="16"
+                Margin="0,0,0,16"
+                BorderBrush="#D0D7E0"
+                BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Chọn nhân viên -->
+                <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                    <TextBlock Text="Nhân viên" FontSize="12" Foreground="#555" Margin="0,0,0,4"/>
+                    <ComboBox ItemsSource="{Binding DanhSachNV}"
+                              SelectedItem="{Binding SelectedNV}"
+                              DisplayMemberPath="HOTEN"
+                              Padding="8,6" FontSize="13"/>
+                </StackPanel>
+
+                <!-- Chọn ca -->
+                <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                    <TextBlock Text="Ca làm" FontSize="12" Foreground="#555" Margin="0,0,0,4"/>
+                    <ComboBox ItemsSource="{Binding DanhSachCa}"
+                              SelectedItem="{Binding SelectedCa}"
+                              DisplayMemberPath="TENCA"
+                              Padding="8,6" FontSize="13"/>
+                </StackPanel>
+
+                <!-- Chọn ngày -->
+                <StackPanel Grid.Column="2" Margin="0,0,12,0">
+                    <TextBlock Text="Ngày làm" FontSize="12" Foreground="#555" Margin="0,0,0,4"/>
+                    <DatePicker SelectedDate="{Binding NgayDuocChon}"
+                                FontSize="13"/>
+                </StackPanel>
+
+                <!-- Nút thêm -->
+                <Button Grid.Column="3"
+                        Content="＋ Phân công"
+                        Command="{Binding ThemPhanCongCommand}"
+                        Background="#27AE60" Foreground="White"
+                        FontSize="13" FontWeight="Bold"
+                        Padding="16,0"
+                        VerticalAlignment="Bottom" Height="34">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}"
+                                    CornerRadius="6">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </Grid>
+        </Border>
+
+        <!-- Lịch tuần -->
+        <Grid Grid.Row="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <!-- Điều hướng tuần -->
+                <RowDefinition Height="*"/>
+                <!-- Bảng lịch -->
+            </Grid.RowDefinitions>
+
+            <!-- Điều hướng tuần -->
+            <Grid Grid.Row="0" Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0"
+                        Content="◀ Tuần trước"
+                        Command="{Binding TuanTruocCommand}"
+                        Background="#2C3E50" Foreground="White"
+                        Padding="12,6" FontSize="13">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" CornerRadius="6">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <TextBlock Grid.Column="1"
+                           Text="{Binding TieuDeTuan}"
+                           FontSize="15" FontWeight="Bold"
+                           Foreground="#2C3E50"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+
+                <Button Grid.Column="2"
+                        Content="Tuần sau ▶"
+                        Command="{Binding TuanSauCommand}"
+                        Background="#2C3E50" Foreground="White"
+                        Padding="12,6" FontSize="13">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" CornerRadius="6">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </Grid>
+
+            <!-- Bảng lịch -->
+            <Border Grid.Row="1" BorderBrush="#D0D7E0" BorderThickness="1" CornerRadius="8">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <!-- Header -->
+                        <RowDefinition Height="*"/>
+                        <!-- Dữ liệu -->
+                    </Grid.RowDefinitions>
+
+                    <!-- Header cột -->
+                    <Grid Grid.Row="0" Background="#2C3E50">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="160"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Column="0" Text="Nhân viên"
+                                   Foreground="White" FontWeight="Bold" FontSize="13"
+                                   Padding="12,10" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="1" Text="{Binding NgayThu2}"
+                                   Foreground="White" FontWeight="Bold" FontSize="12"
+                                   TextAlignment="Center" Padding="4,10" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="2" Text="{Binding NgayThu3}"
+                                   Foreground="White" FontWeight="Bold" FontSize="12"
+                                   TextAlignment="Center" Padding="4,10" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="3" Text="{Binding NgayThu4}"                
+                                   Foreground="White" FontWeight="Bold" FontSize="12"
+                                   TextAlignment="Center" Padding="4,10" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="4" Text="{Binding NgayThu5}"
+                                   Foreground="White" FontWeight="Bold" FontSize="12"
+                                   TextAlignment="Center" Padding="4,10" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="5" Text="{Binding NgayThu6}"    
+                                   Foreground="White" FontWeight="Bold" FontSize="12"
+                                   TextAlignment="Center" Padding="4,10" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="6" Text="{Binding NgayThu7}"
+                                   Foreground="White" FontWeight="Bold" FontSize="12"
+                                   TextAlignment="Center" Padding="4,10" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Column="7" Text="{Binding NgayChuNhat}"
+                                   Foreground="#F39C12" FontWeight="Bold" FontSize="12"
+                                   TextAlignment="Center" Padding="4,10" VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <!-- Dữ liệu -->
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                        <ItemsControl ItemsSource="{Binding LichTuan}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="160"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <Border Grid.Column="0" BorderBrush="#E0E0E0" BorderThickness="0,0,1,1" Padding="12,8">
+                                            <TextBlock Text="{Binding HOTEN}" FontSize="13" Foreground="#2C3E50" FontWeight="SemiBold"/>
+                                        </Border>
+
+                                        <!-- Thứ 2 -->
+                                        <Border Grid.Column="1" BorderBrush="#E0E0E0" BorderThickness="0,0,1,1">
+                                            <TextBlock Text="{Binding Thu2}" FontSize="12"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                       Foreground="{Binding Thu2, Converter={StaticResource CaToColorConverter}}"/>
+                                        </Border>
+                                        <!-- Thứ 3 -->
+                                        <Border Grid.Column="2" BorderBrush="#E0E0E0" BorderThickness="0,0,1,1">
+                                            <TextBlock Text="{Binding Thu3}" FontSize="12"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                       Foreground="{Binding Thu3, Converter={StaticResource CaToColorConverter}}"/>
+                                        </Border>
+                                        <!-- Thứ 4 -->
+                                        <Border Grid.Column="3" BorderBrush="#E0E0E0" BorderThickness="0,0,1,1">
+                                            <TextBlock Text="{Binding Thu4}" FontSize="12"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                       Foreground="{Binding Thu4, Converter={StaticResource CaToColorConverter}}"/>
+                                        </Border>
+                                        <!-- Thứ 5 -->
+                                        <Border Grid.Column="4" BorderBrush="#E0E0E0" BorderThickness="0,0,1,1">
+                                            <TextBlock Text="{Binding Thu5}" FontSize="12"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                       Foreground="{Binding Thu5, Converter={StaticResource CaToColorConverter}}"/>
+                                        </Border>
+                                        <!-- Thứ 6 -->
+                                        <Border Grid.Column="5" BorderBrush="#E0E0E0" BorderThickness="0,0,1,1">
+                                            <TextBlock Text="{Binding Thu6}" FontSize="12"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                       Foreground="{Binding Thu6, Converter={StaticResource CaToColorConverter}}"/>
+                                        </Border>
+                                        <!-- Thứ 7 -->
+                                        <Border Grid.Column="6" BorderBrush="#E0E0E0" BorderThickness="0,0,1,1">
+                                            <TextBlock Text="{Binding Thu7}" FontSize="12"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                       Foreground="{Binding Thu7, Converter={StaticResource CaToColorConverter}}"/>
+                                        </Border>
+                                        <!-- Chủ nhật -->
+                                        <Border Grid.Column="7" BorderBrush="#E0E0E0" BorderThickness="0,0,0,1">
+                                            <TextBlock Text="{Binding ChuNhat}" FontSize="12"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                       Foreground="{Binding ChuNhat, Converter={StaticResource CaToColorConverter}}"/>
+                                        </Border>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

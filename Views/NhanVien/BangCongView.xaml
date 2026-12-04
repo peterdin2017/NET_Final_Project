@@ -1,0 +1,98 @@
+﻿<UserControl x:Class="NET_Final_Project.Views.NhanVien.BangCongView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===== TOOLBAR ===== -->
+        <Border Grid.Row="0" Background="#F0F0F0" CornerRadius="5"
+                Padding="10" Margin="0,0,0,8">
+            <WrapPanel Orientation="Horizontal">
+
+                <TextBlock Text="Bảng Công" FontSize="16" FontWeight="Bold"
+                           VerticalAlignment="Center" Margin="0,0,20,0"/>
+
+                <TextBlock Text="Tháng:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <ComboBox Width="60" Margin="0,0,10,0"
+                          ItemsSource="{Binding DanhSachThang}"
+                          SelectedItem="{Binding ThangChon}"/>
+
+                <TextBlock Text="Năm:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <ComboBox Width="75" Margin="0,0,10,0"
+                          ItemsSource="{Binding DanhSachNam}"
+                          SelectedItem="{Binding NamChon}"/>
+
+                <TextBlock Text="Nhân viên:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <ComboBox Width="180" Margin="0,0,10,0"
+                          ItemsSource="{Binding DanhSachNhanVien}"
+                          SelectedValue="{Binding MaNVChon}"
+                          SelectedValuePath="Key"
+                          DisplayMemberPath="Value"/>
+
+                <Button Content="🔍 Xem" Width="80" Height="30"
+                        Command="{Binding XemCommand}"
+                        Background="#2196F3" Foreground="White"
+                        Margin="0,0,10,0"/>
+
+                <Button Content="💾 Lưu dòng đang chọn" Width="150" Height="30"
+                        Command="{Binding LuuCommand}"
+                        Background="#4CAF50" Foreground="White"/>
+            </WrapPanel>
+        </Border>
+
+        <!-- ===== DATAGRID ===== -->
+        <DataGrid Grid.Row="1"
+                  ItemsSource="{Binding DanhSachChamCong}"
+                  SelectedItem="{Binding DongDangChon}"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  IsReadOnly="False"
+                  AlternatingRowBackground="#F9F9F9"
+                  RowHeaderWidth="0"
+                  GridLinesVisibility="Horizontal"
+                  BorderThickness="1" BorderBrush="#CCCCCC">
+
+            <DataGrid.Columns>
+
+                <!-- Chỉ đọc -->
+                <DataGridTextColumn Header="Mã NV"
+                                    Binding="{Binding MANV}"
+                                    Width="80" IsReadOnly="True"/>
+
+                <DataGridTextColumn Header="Họ và Tên"
+                                    Binding="{Binding NHANVIEN.HOTEN}"
+                                    Width="160" IsReadOnly="True"/>
+
+                <DataGridTextColumn Header="Ngày Làm"
+                                    Binding="{Binding NGAYLAM, StringFormat={}{0:dd/MM/yyyy}}"
+                                    Width="100" IsReadOnly="True"/>
+
+                <DataGridTextColumn Header="Ca"
+                                    Binding="{Binding CALAM.TENCA}"
+                                    Width="100" IsReadOnly="True"/>
+
+                <!-- Có thể sửa -->
+                <DataGridTextColumn Header="Check-In"
+                                    Binding="{Binding CHECKIN, StringFormat={}{0:HH:mm dd/MM/yyyy}}"
+                                    Width="150"/>
+
+                <DataGridTextColumn Header="Check-Out"
+                                    Binding="{Binding CHECKOUT, StringFormat={}{0:HH:mm dd/MM/yyyy}}"
+                                    Width="150"/>
+
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- ===== FOOTER ===== -->
+        <Border Grid.Row="2" Background="#E8F5E9" CornerRadius="5"
+                Padding="10,6" Margin="0,8,0,0">
+            <TextBlock Text="{Binding TongKet}" FontWeight="SemiBold" FontSize="13"/>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,126 @@
+﻿<Application x:Class="NET_Final_Project.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:NET_Final_Project"
+             StartupUri="Views/LoginView.xaml"
+             
+             xmlns:views="clr-namespace:NET_Final_Project.Views"
+             xmlns:vm="clr-namespace:NET_Final_Project.ViewModels"
+             
+             xmlns:viewsTrangChu="clr-namespace:NET_Final_Project.Views.TrangChu"
+             xmlns:vmTrangChu="clr-namespace:NET_Final_Project.ViewModels.TrangChu"
+            
+             xmlns:viewsBan="clr-namespace:NET_Final_Project.Views.Ban"
+             xmlns:vmBan="clr-namespace:NET_Final_Project.ViewModels.Ban"
+             
+             xmlns:viewsNhanVien="clr-namespace:NET_Final_Project.Views.NhanVien"
+             xmlns:vmNhanVien="clr-namespace:NET_Final_Project.ViewModels.NhanVien"
+             
+             xmlns:viewsHoaDon="clr-namespace:NET_Final_Project.Views.HoaDon"
+             xmlns:vmHoaDon="clr-namespace:NET_Final_Project.ViewModels.HoaDon"
+             
+             xmlns:viewsThucDon="clr-namespace:NET_Final_Project.Views.ThucDon"
+             xmlns:vmThucDon="clr-namespace:NET_Final_Project.ViewModels.ThucDon"
+             
+             xmlns:viewsKhoVaNhapHang="clr-namespace:NET_Final_Project.Views.KhoVaNhapHang"
+             xmlns:vmKhoVaNhapHang="clr-namespace:NET_Final_Project.ViewModels.KhoVaNhapHang"
+             
+             xmlns:viewsKhachHang="clr-namespace:NET_Final_Project.Views.KhachHang"
+             xmlns:vmKhachHang="clr-namespace:NET_Final_Project.ViewModels.KhachHang"
+             
+             xmlns:viewsThongKe="clr-namespace:NET_Final_Project.Views.ThongKe"
+             xmlns:vmThongKe="clr-namespace:NET_Final_Project.ViewModels.ThongKe"
+             >
+    
+
+    <Application.Resources>
+         <!--Tông tin tài khoản-->
+        <DataTemplate DataType="{x:Type vm:ThongTinTaiKhoanViewModel}">
+            <views:ThongTinTaiKhoanView/>
+        </DataTemplate>
+        
+        <!--TrangChu-->
+        <!--Trang chủ-->
+        <DataTemplate DataType="{x:Type vmTrangChu:TrangChuViewModel}">
+            <viewsTrangChu:TrangChuView/>
+        </DataTemplate>
+        
+        <!--Ban-->
+        <!--Quản lý bàn-->
+        <DataTemplate DataType="{x:Type vmBan:QuanLyBanViewModel}">
+            <viewsBan:QuanLyBanView/>
+        </DataTemplate>
+        
+        
+        <!--NhanVien-->
+        <!--Danh sách nhân viên-->
+        <DataTemplate DataType="{x:Type vmNhanVien:DanhSachNhanVienViewModel}">
+            <viewsNhanVien:DanhSachNhanVienView/>
+        </DataTemplate>
+        
+        <!--Phân công-->
+        <DataTemplate DataType="{x:Type vmNhanVien:PhanCongViewModel}">
+            <viewsNhanVien:PhanCongView/>
+        </DataTemplate>
+        
+        <!--Chấm công-->
+        <DataTemplate DataType="{x:Type vmNhanVien:ChamCongViewModel}">
+            <viewsNhanVien:ChamCongView/>
+        </DataTemplate>
+        
+        <!--Bảng công-->
+        <DataTemplate DataType="{x:Type vmNhanVien:BangCongViewModel}">
+            <viewsNhanVien:BangCongView/>
+        </DataTemplate>
+        
+        <!--Bảng lương-->
+        <DataTemplate DataType="{x:Type vmNhanVien:BangLuongViewModel}">
+            <viewsNhanVien:BangLuongView/>
+        </DataTemplate>
+        
+        <!--Danh sách tài khoản-->
+        <DataTemplate DataType="{x:Type vmNhanVien:DanhSachTaiKhoanViewModel}">
+            <viewsNhanVien:DanhSachTaiKhoanView/>
+        </DataTemplate>
+        
+        <!--Hóa đơn-->
+        <!--Danh sách hóa đơn-->
+        <DataTemplate DataType="{x:Type vmHoaDon:DanhSachHoaDonViewModel}">
+            <viewsHoaDon:DanhSachHoaDonView/>
+        </DataTemplate>
+        
+        <!--Thực đơn-->
+        <!--Danh sách thực đơn-->
+        <DataTemplate DataType="{x:Type vmThucDon:DanhSachThucDonViewModel}">
+            <viewsThucDon:DanhSachThucDonView/>
+        </DataTemplate>
+        
+        <!--Kho và nhập hàng-->
+        <!--Danh sách nhà cung cấp-->
+        <DataTemplate DataType="{x:Type vmKhoVaNhapHang:DanhSachNhaCungCapViewModel}">
+            <viewsKhoVaNhapHang:DanhSachNhaCungCapView/>
+        </DataTemplate>
+        
+        <!--Danh sách phiếu nhập-->
+        <DataTemplate DataType="{x:Type vmKhoVaNhapHang:DanhSachPhieuNhapViewModel}">
+            <viewsKhoVaNhapHang:DanhSachPhieuNhapView/>
+        </DataTemplate>
+        
+        <!--Danh sách nguyên liệu-->
+        <DataTemplate DataType="{x:Type vmKhoVaNhapHang:DanhSachNguyenLieuViewModel}">
+            <viewsKhoVaNhapHang:DanhSachNguyenLieuView/>
+        </DataTemplate>
+        
+        <!--Khách hàng-->
+        <!--Danh sách khách hàng-->
+        <DataTemplate DataType="{x:Type vmKhachHang:DanhSachKhachHangViewModel}">
+            <viewsKhachHang:DanhSachKhachHangView/>
+        </DataTemplate>
+        
+        <!--Thống kê-->
+        <!--Thống kê-->
+        <DataTemplate DataType="{x:Type vmThongKe:ThongKeViewModel}">
+            <viewsThongKe:ThongKeView/>
+        </DataTemplate>
+    </Application.Resources>
+</Application>

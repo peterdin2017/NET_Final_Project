@@ -1,0 +1,357 @@
+﻿<UserControl x:Class="NET_Final_Project.Views.ThongKe.ThongKeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:vm="clr-namespace:NET_Final_Project.ViewModels.ThongKe"
+             xmlns:helpers="clr-namespace:NET_Final_Project.Helpers"
+             mc:Ignorable="d" d:DesignHeight="650" d:DesignWidth="1100">
+    <UserControl.DataContext>
+        <vm:ThongKeViewModel/>
+    </UserControl.DataContext>
+    <UserControl.Resources>
+        <helpers:InverseBoolConverter x:Key="InverseBoolConverter"/>
+        <!-- Style chung cho nút -->
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="#2C3E50"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#34495E"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Style card tổng quan -->
+        <Style x:Key="CardBorder" TargetType="Border">
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="16,12"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+        </Style>
+        <Style x:Key="CardTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Opacity" Value="0.8"/>
+        </Style>
+        <Style x:Key="CardValue" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="22"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <!-- Header DataGrid -->
+        <Style x:Key="GridHeader" TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#2C3E50"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Tiêu đề -->
+        <TextBlock Grid.Row="0" Text="📊 Thống kê &amp; Báo cáo"
+                   FontSize="22" FontWeight="Bold" Foreground="#2C3E50"
+                   Margin="0,0,0,16"/>
+
+        <!-- TabControl -->
+        <TabControl Grid.Row="1" SelectedIndex="{Binding SelectedTab}"
+                    BorderBrush="#DDD" Background="White">
+
+            <!-- ══════════════════════════════════════════════
+                 TAB 1: DOANH THU
+            ══════════════════════════════════════════════ -->
+            <TabItem Header="💰 Doanh thu">
+                <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Bộ lọc -->
+                    <Border Grid.Row="0" Background="#F0F4F8" CornerRadius="6"
+                            Padding="12,8" Margin="0,0,0,10">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <RadioButton Content="Theo ngày" IsChecked="{Binding XemTheoNgay, Mode=TwoWay}"
+                                         VerticalAlignment="Center" Margin="0,0,16,0" FontSize="13"/>
+                            <RadioButton Content="Theo tháng" IsChecked="{Binding IsTheoThang, Mode=TwoWay}"
+                                         VerticalAlignment="Center" Margin="0,0,16,0" FontSize="13"/>
+
+                            <TextBlock Text="Tháng:" VerticalAlignment="Center" Margin="0,0,6,0" FontSize="13"/>
+                            <TextBox Text="{Binding ThangDT}" Width="40" Padding="4,4"
+                                     VerticalContentAlignment="Center" Margin="0,0,12,0"/>
+
+                            <TextBlock Text="Năm:" VerticalAlignment="Center" Margin="0,0,6,0" FontSize="13"/>
+                            <TextBox Text="{Binding NamDT}" Width="60" Padding="4,4"
+                                     VerticalContentAlignment="Center" Margin="0,0,12,0"/>
+
+                            <Button Content="🔍 Xem" Command="{Binding XemDoanhThuCommand}"
+                                    Background="#2980B9"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Card tổng quan -->
+                    <Grid Grid.Row="1" Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Style="{StaticResource CardBorder}" Background="#27AE60" Margin="0,0,8,0">
+                            <StackPanel>
+                                <TextBlock Text="Tổng doanh thu" Style="{StaticResource CardTitle}"/>
+                                <TextBlock Text="{Binding TongDoanhThu, StringFormat={}{0:N0} ₫}"
+                                           Style="{StaticResource CardValue}"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="1" Style="{StaticResource CardBorder}" Background="#2980B9">
+                            <StackPanel>
+                                <TextBlock Text="Số hóa đơn" Style="{StaticResource CardTitle}"/>
+                                <TextBlock Text="{Binding TongHoaDon}" Style="{StaticResource CardValue}"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Bảng doanh thu -->
+                    <DataGrid Grid.Row="2" ItemsSource="{Binding DoanhThuList}"
+                              AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+                              GridLinesVisibility="Horizontal" AlternatingRowBackground="#FAFBFC"
+                              BorderBrush="#DDD" BorderThickness="1" FontSize="13">
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource GridHeader}"/>
+                        </DataGrid.ColumnHeaderStyle>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Ngày"       Binding="{Binding Ngay,     StringFormat=dd/MM/yyyy,TargetNullValue='-'}" Width="120"/>
+                            <DataGridTextColumn Header="Tháng"      Binding="{Binding Thang, TargetNullValue='-'}"                             Width="80"/>
+                            <DataGridTextColumn Header="Số hóa đơn" Binding="{Binding SoHoaDon}"                          Width="120"/>
+                            <DataGridTextColumn Header="Doanh thu"  Binding="{Binding DoanhThu, StringFormat=N0}"         Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- ══════════════════════════════════════════════
+                 TAB 2: TOP MÓN BÁN CHẠY
+            ══════════════════════════════════════════════ -->
+            <TabItem Header="🍵 Top món bán chạy">
+                <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Bộ lọc -->
+                    <Border Grid.Row="0" Background="#F0F4F8" CornerRadius="6"
+                            Padding="12,8" Margin="0,0,0,10">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="Từ ngày:" VerticalAlignment="Center" Margin="0,0,6,0" FontSize="13"/>
+                            <DatePicker SelectedDate="{Binding TuNgayMon}" Width="130" Margin="0,0,12,0"/>
+
+                            <TextBlock Text="Đến ngày:" VerticalAlignment="Center" Margin="0,0,6,0" FontSize="13"/>
+                            <DatePicker SelectedDate="{Binding DenNgayMon}" Width="130" Margin="0,0,12,0"/>
+
+                            <TextBlock Text="Top:" VerticalAlignment="Center" Margin="0,0,6,0" FontSize="13"/>
+                            <TextBox Text="{Binding TopN}" Width="45" Padding="4,4"
+                                     VerticalContentAlignment="Center" Margin="0,0,12,0"/>
+
+                            <Button Content="🔍 Xem" Command="{Binding XemTopMonCommand}"
+                                    Background="#8E44AD"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Bảng top món -->
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding TopMonList}"
+                              AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+                              GridLinesVisibility="Horizontal" AlternatingRowBackground="#FAFBFC"
+                              BorderBrush="#DDD" BorderThickness="1" FontSize="13">
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource GridHeader}"/>
+                        </DataGrid.ColumnHeaderStyle>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Mã món"      Binding="{Binding MaMon}"                          Width="80"/>
+                            <DataGridTextColumn Header="Tên món"     Binding="{Binding TenMon}"                         Width="*"/>
+                            <DataGridTextColumn Header="Loại"        Binding="{Binding TenLoai}"                        Width="100"/>
+                            <DataGridTextColumn Header="Số lượng"    Binding="{Binding TongSoLuong}"                    Width="90"/>
+                            <DataGridTextColumn Header="Doanh thu"   Binding="{Binding DoanhThu, StringFormat=N0}"      Width="120"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- ══════════════════════════════════════════════
+                 TAB 3: TỒN KHO
+            ══════════════════════════════════════════════ -->
+            <TabItem Header="📦 Tồn kho">
+                <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Nút làm mới -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button Content="🔄 Làm mới" Command="{Binding XemTonKhoCommand}"
+                                Background="#16A085"/>
+                    </StackPanel>
+
+                    <!-- Card cảnh báo -->
+                    <Grid Grid.Row="1" Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Style="{StaticResource CardBorder}" Background="#E74C3C" Margin="0,0,8,0">
+                            <StackPanel>
+                                <TextBlock Text="Hết hàng" Style="{StaticResource CardTitle}"/>
+                                <TextBlock Text="{Binding SoMatHangHetHang}" Style="{StaticResource CardValue}"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="1" Style="{StaticResource CardBorder}" Background="#E67E22">
+                            <StackPanel>
+                                <TextBlock Text="Sắp hết (≤ 10)" Style="{StaticResource CardTitle}"/>
+                                <TextBlock Text="{Binding SoMatHangSapHet}" Style="{StaticResource CardValue}"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Bảng tồn kho -->
+                    <DataGrid Grid.Row="2" ItemsSource="{Binding TonKhoList}"
+                              AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+                              GridLinesVisibility="Horizontal" AlternatingRowBackground="#FAFBFC"
+                              BorderBrush="#DDD" BorderThickness="1" FontSize="13">
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource GridHeader}"/>
+                        </DataGrid.ColumnHeaderStyle>
+                        <DataGrid.RowStyle>
+                            <Style TargetType="DataGridRow">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding TrangThai}" Value="Hết hàng">
+                                        <Setter Property="Background" Value="#FDECEA"/>
+                                        <Setter Property="Foreground" Value="#C0392B"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding TrangThai}" Value="Sắp hết">
+                                        <Setter Property="Background" Value="#FEF9E7"/>
+                                        <Setter Property="Foreground" Value="#D35400"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.RowStyle>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Mã NL"       Binding="{Binding MANL}"       Width="80"/>
+                            <DataGridTextColumn Header="Tên NL"      Binding="{Binding TENNL}"      Width="*"/>
+                            <DataGridTextColumn Header="ĐVT"         Binding="{Binding DVT}"        Width="70"/>
+                            <DataGridTextColumn Header="Tồn kho"     Binding="{Binding SOLUONGTON}" Width="90"/>
+                            <DataGridTextColumn Header="Trạng thái"  Binding="{Binding TrangThai}"  Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- ══════════════════════════════════════════════
+                 TAB 4: KHÁCH HÀNG
+            ══════════════════════════════════════════════ -->
+            <TabItem Header="👤 Khách hàng">
+                <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button Content="🔄 Làm mới" Command="{Binding XemKhachHangCommand}"
+                                Background="#2980B9"/>
+                    </StackPanel>
+
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding KhachHangTKList}"
+                              AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+                              GridLinesVisibility="Horizontal" AlternatingRowBackground="#FAFBFC"
+                              BorderBrush="#DDD" BorderThickness="1" FontSize="13">
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource GridHeader}"/>
+                        </DataGrid.ColumnHeaderStyle>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Loại KH"       Binding="{Binding LoaiKH}"                    Width="100"/>
+                            <DataGridTextColumn Header="Số lượng"      Binding="{Binding SoLuong}"                   Width="100"/>
+                            <DataGridTextColumn Header="Điểm TB"       Binding="{Binding DiemTBinh,  StringFormat=N0}" Width="100"/>
+                            <DataGridTextColumn Header="Điểm cao nhất" Binding="{Binding DiemCaoNhat}"               Width="120"/>
+                            <DataGridTextColumn Header="Tổng điểm"     Binding="{Binding TongDiem,   StringFormat=N0}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <!-- ══════════════════════════════════════════════
+                 TAB 5: NHẬP KHO
+            ══════════════════════════════════════════════ -->
+            <TabItem Header="🚚 Nhập kho">
+                <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Bộ lọc -->
+                    <Border Grid.Row="0" Background="#F0F4F8" CornerRadius="6"
+                            Padding="12,8" Margin="0,0,0,10">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="Năm:" VerticalAlignment="Center" Margin="0,0,6,0" FontSize="13"/>
+                            <TextBox Text="{Binding NamNhapKho}" Width="70" Padding="4,4"
+                                     VerticalContentAlignment="Center" Margin="0,0,12,0"/>
+                            <Button Content="🔍 Xem" Command="{Binding XemNhapKhoCommand}"
+                                    Background="#16A085"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Card tổng chi phí -->
+                    <Border Grid.Row="1" Background="#8E44AD" CornerRadius="8"
+                            Padding="16,12" Margin="0,0,0,10">
+                        <StackPanel>
+                            <TextBlock Text="Tổng chi phí nhập kho" Style="{StaticResource CardTitle}"/>
+                            <TextBlock Text="{Binding TongChiPhiNhapKho, StringFormat={}{0:N0} ₫}"
+                                       Style="{StaticResource CardValue}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Bảng nhập kho -->
+                    <DataGrid Grid.Row="2" ItemsSource="{Binding NhapKhoList}"
+                              AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+                              GridLinesVisibility="Horizontal" AlternatingRowBackground="#FAFBFC"
+                              BorderBrush="#DDD" BorderThickness="1" FontSize="13">
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource GridHeader}"/>
+                        </DataGrid.ColumnHeaderStyle>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Tháng"         Binding="{Binding Thang}"                       Width="80"/>
+                            <DataGridTextColumn Header="Số phiếu nhập" Binding="{Binding SoPhieuNhap}"                 Width="130"/>
+                            <DataGridTextColumn Header="Tổng chi phí"  Binding="{Binding TongChiPhi, StringFormat=N0}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</UserControl>

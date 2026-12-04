@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="c5309d6fea174c209d25ad98100cee66" Name="Diagram1" ZoomLevel="64">
+        <EntityTypeShape EntityType="QuanLyCafeModel.BAN" Width="1.5" PointX="3.75" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QuanLyCafeModel.BANGLUONG" Width="1.5" PointX="3" PointY="8.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QuanLyCafeModel.CALAM" Width="1.5" PointX="3.75" PointY="4.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QuanLyCafeModel.CHAMCONG" Width="1.5" PointX="3" PointY="13.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QuanLyCafeModel.CHITIETHOADON" Width="1.5" PointX="8.25" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QuanLyCafeModel.CHITIETPHIEUNHAP" Width="1.5" PointX="8.25" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QuanLyCafeModel.DINHMUCMON" Width="1.5" PointX="11.25" PointY="13" IsExpanded="true" />
+        <EntityTypeShape EntityType="QuanLyCafeModel.HOADON" Width="1.5" PointX="6" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QuanLyCafeModel.KHACHHANG" Width="1.5" PointX="3.75" PointY="17.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="QuanLyCafeModel.LOAIMON" Width="1.5" PointX="3.75" PointY="22" IsExpanded="true" />
+        <EntityTypeShape EntityType="QuanLyCafeModel.MON" Width="1.5" PointX="6" PointY="21.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QuanLyCafeModel.NGUYENLIEU" Width="1.5" PointX="6" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QuanLyCafeModel.NHACUNGCAP" Width="1.5" PointX="3.75" PointY="29.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="QuanLyCafeModel.NHANVIEN" Width="1.5" PointX="0.75" PointY="10" IsExpanded="true" />
+        <EntityTypeShape EntityType="QuanLyCafeModel.PHANCONGCA" Width="1.5" PointX="6" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QuanLyCafeModel.PHIEUNHAP" Width="1.5" PointX="6" PointY="14.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QuanLyCafeModel.sysdiagram" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QuanLyCafeModel.TAIKHOAN" Width="1.5" PointX="3" PointY="26.75" IsExpanded="true" />
+        <AssociationConnector Association="QuanLyCafeModel.FK_HOADON_BAN" ManuallyRouted="false" />
+        <AssociationConnector Association="QuanLyCafeModel.FK_BANGLUONG_MANV" ManuallyRouted="false" />
+        <AssociationConnector Association="QuanLyCafeModel.FK_CHAMCONG_CALAM" ManuallyRouted="false" />
+        <AssociationConnector Association="QuanLyCafeModel.FK_PHANCONGCA_MACA" ManuallyRouted="false" />
+        <AssociationConnector Association="QuanLyCafeModel.FK_CHAMCONG_NHANVIEN" ManuallyRouted="false" />
+        <AssociationConnector Association="QuanLyCafeModel.FK_CHAMCONG_PHANCONG" ManuallyRouted="false" />
+        <AssociationConnector Association="QuanLyCafeModel.FK_CHITIETHOADON_MAHD" ManuallyRouted="false" />
+        <AssociationConnector Association="QuanLyCafeModel.FK_CHITIETHOADON_MAMON" ManuallyRouted="false" />
+        <AssociationConnector Association="QuanLyCafeModel.FK_CHITIETPHIEUNHAP_MANL" ManuallyRouted="false" />
+        <AssociationConnector Association="QuanLyCafeModel.FK_CHITIETPHIEUNHAP_MAPN" ManuallyRouted="false" />
+        <AssociationConnector Association="QuanLyCafeModel.FK_DINHMUCMON_MAMON" ManuallyRouted="false" />
+        <AssociationConnector Association="QuanLyCafeModel.FK_DINHMUCMON_MANL" ManuallyRouted="false" />
+        <AssociationConnector Association="QuanLyCafeModel.FK_HOADON_MAKH" ManuallyRouted="false" />
+        <AssociationConnector Association="QuanLyCafeModel.FK_HOADON_MANV" ManuallyRouted="false" />
+        <AssociationConnector Association="QuanLyCafeModel.FK_MON_MALOAI" ManuallyRouted="false" />
+        <AssociationConnector Association="QuanLyCafeModel.FK_PHIEUNHAP_NCC" ManuallyRouted="false" />
+        <AssociationConnector Association="QuanLyCafeModel.FK_PHANCONGCA_MANV" ManuallyRouted="false" />
+        <AssociationConnector Association="QuanLyCafeModel.FK_PHIEUNHAP_MANV" ManuallyRouted="false" />
+        <AssociationConnector Association="QuanLyCafeModel.FK_TK_MANV" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
